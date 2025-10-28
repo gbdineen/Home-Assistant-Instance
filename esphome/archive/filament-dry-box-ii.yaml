@@ -1,0 +1,32 @@
+esphome:
+  name: filament-dry-box-ii
+  friendly_name: Filament Dry Box II
+
+esp32:
+  board: esp32-s3-devkitc-1
+  framework:
+    type: arduino
+
+# Enable logging
+logger:
+
+# Enable Home Assistant API
+api:
+  encryption:
+    key: "XmxiZXOeFausMlqDVAL430PpjaW9iDP3T42i0za+K+I="
+
+ota:
+  - platform: esphome
+    password: "11447979d96c563d7f8e2e46feaf53bb"
+
+wifi:
+  ssid: !secret wifi_ssid
+  password: !secret wifi_password
+
+  # Enable fallback hotspot (captive portal) in case wifi connection fails
+  ap:
+    ssid: "Filament-Dry-Box-Ii"
+    password: "hSiVd25cvOe2"
+
+captive_portal:
+

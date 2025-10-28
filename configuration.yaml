@@ -1,0 +1,56 @@
+homeassistant:
+  # Name of the location where Home Assistant is running
+  name: "Lightning House"
+  unit_system: imperial
+  time_zone: "America/Chicago"
+  country: "US"
+
+# Loads default set of integrations. Do not remove.
+default_config:
+
+automation: !include automations.yaml
+binary_sensor: !include binary_sensor.yaml
+# homeassistant: !include homeassistant.yaml
+panel_custom: !include panel_custom.yaml
+scene: !include scenes.yaml
+script: !include scripts.yaml
+sensor: !include sensor.yaml
+switch: !include switch.yaml
+zone: !include zone.yaml
+mqtt: !include mqtt.yaml
+template: !include template.yaml
+input_number: !include input_number.yaml
+input_select: !include input_select.yaml
+
+
+# Text to speech
+tts:
+  - platform: google_translate
+
+pid_controller:
+
+frontend:
+  themes: !include_dir_merge_named themes
+  extra_module_url:
+    - /local/community/custom-brand-icons/custom-brand-icons.js
+    - /hacsfiles/material-you-utilities/material-you-utilities.min.js
+    - /hacsfiles/clock-weather-card/clock-weather-card.js
+    - /local/modern-circular-gauge.js
+    - /local/mini-graph-card-bundle.js?v=0.13.0
+    - /local/apexcharts-card.js?v=2.2.3
+    - /local/card-mod.js
+    - /local/simple-weather-card-bundle.js?v=0.8.5
+    - /local/mushroom.js
+
+shell_command:
+  daytime_yt_ambiance: "curl -X POST 'http://192.168.8.110:8060/launch/837?contentId=_BnBMZTlJWA&mediaType=live'"
+
+rest:
+  - authentication: basic
+    resource: http://the-matrix.local/json
+    sensor:
+      - name: "WLED Temp Dew Point"
+        json_attributes_path: "$.response.system"
+        value_template: "OK"
+        json_attributes:
+          - "ps"

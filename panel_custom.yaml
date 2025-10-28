@@ -1,0 +1,111 @@
+# MATERIAL Y9OU UTILITIES THEME
+- name: material-you-panel
+  url_path: material-you-configuration
+  sidebar_title: Material You Utilities
+  sidebar_icon: mdi:material-design
+  module_url: /hacsfiles/material-you-utilities/material-you-utilities.min.js
+
+# SIDEBAR
+- name: ha_esp_home
+  sidebar_title: ESPHome
+  sidebar_icon: mdi:home
+  js_url: /api/hassio/app/entrypoint.js
+  url_path: "config/integrations/integration/esphome"
+  embed_iframe: true
+  require_admin: true
+  config:
+    ingress: core_configurator
+- name: ha_scripts
+  sidebar_title: Scripts
+  sidebar_icon: mdi:script-text-outline
+  js_url: /api/hassio/app/entrypoint.js
+  url_path: "config/script/dashboard"
+  embed_iframe: true
+  require_admin: true
+  config:
+    ingress: core_configurator
+
+    # Dev Tools
+- name: ha_dev_tools_yaml
+  sidebar_title: Dev Tools/Restart
+  sidebar_icon: mdi:restart
+  js_url: /api/hassio/app/entrypoint.js
+  url_path: "developer-tools/yaml"
+  embed_iframe: true
+  require_admin: true
+  config:
+    ingress: core_configurator
+
+  # Integrations
+- name: ha_integrations
+  sidebar_title: Integrations
+  sidebar_icon: mdi:integrated-circuit-chip
+  js_url: /api/hassio/app/entrypoint.js
+  url_path: "config/integrations"
+  embed_iframe: true
+  require_admin: true
+  config:
+    ingress: core_configurator
+- name: ha_devices
+  sidebar_title: Devices
+  sidebar_icon: mdi:devices
+  js_url: /api/hassio/app/entrypoint.js
+  url_path: "config/devices/dashboard"
+  embed_iframe: true
+  require_admin: true
+  config:
+    ingress: core_configurator
+- name: ha_entities
+  sidebar_title: Entities
+  sidebar_icon: mdi:head-lightbulb
+  js_url: /api/hassio/app/entrypoint.js
+  url_path: "config/entities"
+  embed_iframe: true
+  require_admin: true
+  config:
+    ingress: core_configurator
+- name: ha_automations
+  sidebar_title: Automations
+  sidebar_icon: mdi:wrench-clock
+  js_url: /api/hassio/app/entrypoint.js
+  url_path: "config/automation/dashboard"
+  embed_iframe: true
+  require_admin: true
+  config:
+    ingress: core_configurator
+- name: ha_add_ons
+  sidebar_title: Add Ons
+  sidebar_icon: mdi:note-plus
+  js_url: /api/hassio/app/entrypoint.js
+  url_path: "hassio/dashboard"
+  embed_iframe: true
+  require_admin: true
+  config:
+    ingress: core_configurator
+- name: ha_scenes
+  sidebar_title: Scenes
+  sidebar_icon: mdi:spotlight
+  js_url: /api/hassio/app/entrypoint.js
+  url_path: "config/scene/dashboard"
+  embed_iframe: true
+  require_admin: true
+  config:
+    ingress: core_configurator
+- name: ha_octoprint
+  sidebar_title: Octoprint
+  sidebar_icon: phu:octoprint
+  js_url: /api/hassio/app/entrypoint.js
+  url_path: "config/devices/device/f9c32bef7f7c854c06beeacab69155e3"
+  embed_iframe: true
+  require_admin: true
+  config:
+    ingress: core_configurator
+- name: ha_helpers
+  sidebar_title: Helpers
+  sidebar_icon: mdi:hand-extended
+  js_url: /api/hassio/app/entrypoint.js
+  url_path: "config/helpers"
+  embed_iframe: true
+  require_admin: true
+  config:
+    ingress: core_configurator

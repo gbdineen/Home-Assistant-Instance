@@ -1,0 +1,27 @@
+graph_span:
+  name: Graph Span
+  initial: 5
+  min: 1
+  max: 60
+  step: 1
+  mode: slider
+graph_span_offset:
+  name: Graph Span Offset
+  initial: 5
+  min: 1
+  max: 24
+  step: 1
+  mode: slider
+graph_groupby_duration:
+  name: Graph Group By Duration
+  initial: 5
+  min: 1
+  max: 59
+  mode: slider
+box1:
+  name: Numeric Input Box
+  initial: 30
+  min: -20
+  max: 35
+  step: 1
+  mode: box

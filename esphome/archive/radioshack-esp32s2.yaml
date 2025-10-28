@@ -1,0 +1,60 @@
+esphome:
+  name: radioshack-esp32s2
+  friendly_name: RadioShack ESP32S2
+
+esp32:
+  board: adafruit_feather_esp32s2
+  framework:
+    type: arduino
+
+# Enable logging
+logger:
+
+# Enable Home Assistant API
+api:
+  encryption:
+    key: "Xm53OBYTeZ+oygw/STqIELKEgreqQtC7J6ipUItX9Ig="
+
+ota:
+  - platform: esphome
+    password: "5a9dcb17f0de6b2624aac650bc001299"
+
+wifi:
+  ssid: !secret wifi_ssid
+  password: !secret wifi_password
+  use_address: 192.168.8.149
+
+  # Enable fallback hotspot (captive portal) in case wifi connection fails
+  ap:
+    ssid: "Radioshack-Esp32S2"
+    password: "OtU64Qr4Csaa"
+
+captive_portal:
+
+# I2C power rail control (GPIO7)
+output:
+  - platform: gpio
+    id: i2c_power
+    pin: GPIO7        # try inverted: true if scan still shows "no devices"
+    # pin:
+    #   number: GPIO7
+    #   inverted: true  # <-- uncomment if you're on a rev B board
+
+# --- I²C bus used by the on-board BME280 and STEMMA QT port ---
+i2c:
+  sda: GPIO4
+  scl: GPIO3
+  frequency: 400kHz
+  scan: true
+
+# --- Built-in BME280 (address 0x77 on this Feather variant) ---
+sensor:
+  - platform: bme280_i2c
+    address: 0x77
+    temperature:
+      name: "Feather S2 Temperature"
+    pressure:
+      name: "Feather S2 Pressure"
+    humidity:
+      name: "Feather S2 Humidity"
+    update_interval: 30s

@@ -1,0 +1,12 @@
+.*/
+.HA_VERSION
+*.db*
+*.log*
+*.lock
+www
+themes
+tts
+custom_components
+deps
+blueprints
+!.gitignore

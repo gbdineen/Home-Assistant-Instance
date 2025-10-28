@@ -1,0 +1,66 @@
+esphome:
+  name: filament-dry-box
+  friendly_name: Filament Dry Box
+
+esp32:
+  board: esp32-s3-devkitc-1
+  framework:
+    type: arduino
+
+# Enable logging
+logger:
+
+# Enable Home Assistant API
+api:
+  encryption:
+    key: "rYHZUBQcJ1a1OZ/5R9MAFf+n5eBs0RP/TMD4ZgfGRNo="
+
+ota:
+  - platform: esphome
+    password:  "192b92d9f3be92f182d557efa11f2271"
+
+wifi:
+  ssid: "GL-SFT1200-887"
+  password: "goodlife"
+
+  # Enable fallback hotspot (captive portal) in case wifi connection fails
+  ap:
+    ssid: "Filament-Dry-Box"
+    password: "66EoNbx58PKO"
+
+captive_portal:
+
+mqtt:
+  broker: 192.168.8.165
+  username: hamqtt
+  password: Wh@taCh@113ng3
+
+
+# font:
+#   - file: 'Geneva.ttf'
+#     id: geneva_med
+#     size: 14
+
+# text_sensor:
+#   - platform: homeassistant
+#     id: spool_select
+#     entity_id: sensor.spool_select
+    
+# i2c:
+#   scl: GPIO09
+#   sda: GPIO08
+  
+
+# display:
+#   - platform: ssd1306_i2c
+#     model: "SSD1306 128x64"
+#     # reset_pin: EN
+#     address: 0x3C
+#     lambda: |-
+#       // Print outside temperature (from homeassistant weather)
+#       // if (id(outside_temperature).has_state()) {
+#         // it.printf(127, 60, id(geneva_small), TextAlign::TOP_CENTER , "%.1f%s", id(outside_temperature).state);
+#       // }
+#       int w = it.get_width();
+#       int h = it.get_height();
+#       it.printf(60, 30, id(geneva_med), TextAlign::TOP_CENTER, "%s", id(spool_select).state);

@@ -1,0 +1,32 @@
+sensor:
+  # Lightning House Stair Lights
+  - name: "Stairs Level 1 Battery Percentage"
+    state_topic: "stairs/level2/esp32/bpercent"
+    unit_of_measurement: "%"
+    unique_id: stairs_level_1_battery_percentage
+    icon: mdi:battery
+
+  - name: "Stairs Level 1 Battery Voltage"
+    state_topic: "stairs/level2/esp32/bvoltage"
+    unit_of_measurement: "V"
+    unique_id: stairs_level_1_battery_voltage
+    icon: mdi:lightning-bolt
+
+  - name: "Stairs Level 1 Motion Sensor"
+    state_topic: "stairs/level2/pir"
+    unique_id: stairs_level_1_motion_sensor
+
+  - name: "Stairs Level 1 Hour"
+    state_topic: "stairs/level2/esp32/hour"
+    unique_id: stairs_level_1_hour
+
+  - name: "Stairs Level 2 WiFi Connect Time"
+    state_topic: "stairs/level2/esp32/wifi/connecttime"
+    unit_of_measurement: "S"
+    unique_id: stairs_level_2_esp32_wifi_connect_time
+    icon: mdi:wifi
+
+  - name: "Spool Slot Selected"
+    state_topic: "octoPrint/event/plugin_spoolmanager_spool_selected"
+    unique_id: spool_slot_selected
+    value_template: "{{ value_json.spoolName }}"

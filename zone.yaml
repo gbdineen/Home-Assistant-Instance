@@ -1,0 +1,8 @@
+- name: Home
+  latitude: 32.75824521425375
+  longitude: -96.45637363293879
+  radius: 20
+
+- name: BLHS
+  latitude: 32.81864827637653
+  longitude: -96.6813777634983

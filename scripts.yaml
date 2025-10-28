@@ -1,0 +1,147 @@
+run_daytime_yt_ambiance_shell_command:
+  alias: Run Daytime YT Ambiance  Shell Command
+  sequence:
+  - action: shell_command.daytime_yt_ambiance
+play_max_focus:
+  sequence:
+  - action: media_player.turn_on
+    metadata: {}
+    data: {}
+    target:
+      device_id: 6ea6805930ecb10b523c5555c47f8588
+  - action: media_player.turn_on
+    metadata: {}
+    data: {}
+    target:
+      device_id: 7969799447d35b7c9eae772e988345d0
+  - data:
+      media_content_type: url
+      media_content_id: youtube://www.youtube.com/watch?v=BdlwiKifS30
+    target:
+      entity_id: media_player.shack_tv_r
+    action: media_player.play_media
+  - delay:
+      hours: 0
+      minutes: 0
+      seconds: 3
+      milliseconds: 0
+  - action: remote.send_command
+    metadata: {}
+    data:
+      command: select
+    target:
+      device_id: 7969799447d35b7c9eae772e988345d0
+play_elevated_mindset_appletv_yt:
+  sequence:
+  - action: media_player.turn_on
+    metadata: {}
+    data: {}
+    target:
+      device_id: 6ea6805930ecb10b523c5555c47f8588
+  - action: media_player.turn_on
+    metadata: {}
+    data: {}
+    target:
+      device_id: 7969799447d35b7c9eae772e988345d0
+  - data:
+      media_content_type: url
+      media_content_id: youtube://www.youtube.com/watch?v=_BnBMZTlJWA
+    action: media_player.play_media
+    target:
+      device_id: 7969799447d35b7c9eae772e988345d0
+  - delay:
+      hours: 0
+      minutes: 0
+      seconds: 3
+      milliseconds: 0
+  - action: remote.send_command
+    metadata: {}
+    data:
+      command: select
+    target:
+      device_id: 7969799447d35b7c9eae772e988345d0
+  alias: Play Elevated Mindset AppleTV+YT
+  description: ''
+temp_dew_point:
+  sequence:
+  - variables:
+      temp:
+        sensor.openweathermap_temperature:
+      dew_point:
+        sensor.openweathermap_dew_point:
+  alias: Temp & Dew Point
+  description: ''
+the_matrix_have_a_good_evening:
+  sequence:
+  - device_id: eccaff7813f629544e8a2a8303dc3630
+    domain: select
+    entity_id: 2d25104ffebfe05eeadd5925d668b56d
+    type: select_option
+    option: Early Evening
+  alias: The Matrix - Have a Good Evening
+  description: ''
+open_spotify_non_functional:
+  sequence:
+  - action: media_player.turn_on
+    metadata: {}
+    data: {}
+    target:
+      device_id: 6ea6805930ecb10b523c5555c47f8588
+  - action: media_player.turn_on
+    metadata: {}
+    data: {}
+    target:
+      device_id: 7969799447d35b7c9eae772e988345d0
+  - data:
+      media_content_type: url
+      media_content_id: youtube://www.youtube.com/watch?v=_BnBMZTlJWA
+    action: media_player.play_media
+    target:
+      device_id: 7969799447d35b7c9eae772e988345d0
+  - delay:
+      hours: 0
+      minutes: 0
+      seconds: 3
+      milliseconds: 0
+  - action: remote.send_command
+    metadata: {}
+    data:
+      command: select
+    target:
+      device_id: 7969799447d35b7c9eae772e988345d0
+  alias: Open Spotify (non functional)
+  description: ''
+appletv_open_spotify:
+  sequence:
+  - action: media_player.play_media
+    metadata: {}
+    data:
+      media:
+        media_content_id: com.spotify.client
+        media_content_type: app
+        metadata:
+          title: Spotify
+          thumbnail:
+          media_class: app
+          children_media_class:
+          navigateIds:
+          - {}
+          - media_content_type: apps
+            media_content_id: apps
+          browse_entity_id: media_player.shack_apple_tv
+    target:
+      device_id: 7969799447d35b7c9eae772e988345d0
+  alias: AppleTV Open Spotify
+  description: ''
+appletv_open_spotify_duplicate:
+  sequence:
+  - action: media_player.play_media
+    data:
+      media:
+        media_content_id: spotify:?uri=spotify:playlist:37i9dQZF1DWWQRwui0ExPn&play=true
+        media_content_type: url
+        metadata: {}
+    target:
+      device_id: 7969799447d35b7c9eae772e988345d0
+  alias: AppleTV LoFI Beats Playlist on Spotify
+  description: ''

@@ -1,0 +1,32 @@
+- platform: time_date
+  display_options:
+    - "time"
+    - "date"
+    - "date_time"
+    - "date_time_utc"
+    - "date_time_iso"
+    - "time_date"
+    - "time_utc"
+
+# - platform: template
+#   sensors:
+#     stairs_motion_sensor:
+#       friendly_name: "Stairs Motion Sensor"
+#       value_template: >-
+#         {{ states('sensor.stairs_level_1_motion_sensor') }}
+#       icon_template: >-
+#         {% set motionState = states('sensor.stairs_level_1_motion_sensor') %}
+#         {% if motionState == 'Motion' %}
+#           mdi:motion-sensor
+#         {% else %}
+#           mdi:motion-sensor-off
+#         {% endif %}
+#     stairs_motion_sensor_last_changed:
+#       friendly_name: "Stairs Motion Sensor Last Changed"
+#       value_template: >-
+#         {{ as_timestamp(states.sensor.stairs_level_2_esp32_wifi_connect_time.last_changed) | timestamp_custom('%b %-d %X') }}
+#       icon_template: >-
+#         mdi:update
+
+
+

@@ -1,0 +1,68 @@
+esphome:
+  name: filament-box-esph
+  friendly_name: Filament Box ESPH
+
+esp32:
+  board: esp32-s3-devkitc-1
+  framework:
+    type: esp-idf
+
+# Enable logging
+logger:
+
+# Enable Home Assistant API
+api:
+  encryption:
+    key: "dA/9KWUEbuWvvWNzJoizybBKkDDGZSDcRNiUyycx9I4="
+
+ota:
+  - platform: esphome
+    password: "3f02c8a088b6a8f3563ea60aef5ea2bc"
+
+wifi:
+  ssid: !secret wifi_ssid
+  password: !secret wifi_password
+
+  # Enable fallback hotspot (captive portal) in case wifi connection fails
+  ap:
+    ssid: "Filament-Box-Esph"
+    password: "2WtMtWygcDwN"
+
+captive_portal:
+  
+mqtt:
+  broker: 192.168.8.165
+  username: !secret ha_mqtt_un
+  password: !secret ha_mqtt_pw
+  discovery: False # disable entity discovery
+  discover_ip: True # enable device discovery
+
+
+font:
+  - file: 'fonts/Geneva.ttf'
+    id: geneva_16
+    size: 16
+
+  - file: 'fonts/bona_nova/BonaNova-Bold.ttf'
+    id: bona_nova_b_16
+    size: 16
+
+text_sensor:
+  - platform: homeassistant
+    id: spool_select
+    entity_id: sensor.spool_slot_selected
+    name: "Spool Slot Selected"
+
+
+i2c:
+  scl: GPIO09
+  sda: GPIO08
+
+display:
+  - platform: ssd1306_i2c
+    model: "SSD1306 128x64"
+    lambda: |-
+      int text_h = id(bona_nova_b_16).get_height();
+      int disp_h = it.get_height();
+      int disp_w = it.get_width();
+      it.printf(disp_w / 2, disp_h / 2, id(bona_nova_b_16), TextAlign::CENTER, "%s", id(spool_select).state.c_str());

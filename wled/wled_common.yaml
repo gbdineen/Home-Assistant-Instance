@@ -1,0 +1,6 @@
+number:
+  - platform: wled
+    intensity:
+      name: Brightness
+      target:
+        entity_id: number.desk_intensity

@@ -1,0 +1,38 @@
+graph_span_unit:
+  name: Graph Span Unit
+  options:
+    - minute
+    - hour
+    - day
+  initial: hour
+
+graph_span_start:
+  name: Graph Span Start
+  options:
+    - minute
+    - hour
+    - day
+    - week
+    - month
+    - year
+  initial: minute
+
+graph_span_offset_unit:
+  name: Graph Span Offset Unit
+  options:
+    - minute
+    - hour
+    - day
+    - week
+    - month
+    - year
+  initial: minute
+
+graph_groupby_unit:
+  name: Group By Unit
+  options:
+    - second
+    - minute
+    - hour
+    - day
+  initial: minute

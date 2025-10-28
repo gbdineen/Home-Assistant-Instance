@@ -1,0 +1,32 @@
+esphome:
+  name: esph-1
+  friendly_name: ESPH 1
+
+esp32:
+  board: esp32dev
+  framework:
+    type: esp-idf
+
+# Enable logging
+logger:
+
+# Enable Home Assistant API
+api:
+  encryption:
+    key: "M8gfYYMkWDfH1QRLaayu3itjwDxrfdFJAoJpvCY4cS8="
+
+ota:
+  - platform: esphome
+    password: "488d6ce226f109a7fd569bb0bc5c428c"
+
+wifi:
+  ssid: !secret wifi_ssid
+  password: !secret wifi_password
+
+  # Enable fallback hotspot (captive portal) in case wifi connection fails
+  ap:
+    ssid: "Esph-1 Fallback Hotspot"
+    password: "FbtYjPoYUO5M"
+
+captive_portal:
+    
