@@ -11,4 +11,4 @@ deps
 blueprints
 !.gitignore
 secrets.yaml
-*/secrets.yaml
+# */secrets.yaml
