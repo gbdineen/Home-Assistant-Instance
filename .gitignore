@@ -10,3 +10,5 @@ custom_components
 deps
 blueprints
 !.gitignore
+secrets.yaml
+*/secrets.yaml
