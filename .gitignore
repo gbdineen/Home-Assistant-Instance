@@ -10,5 +10,3 @@ custom_components
 deps
 blueprints
 !.gitignore
-# secrets.yaml
-# esphome/secrets.yaml
